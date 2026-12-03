@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PT Sawit Jaya Abadi 2 | Bensin Control Center</title>
+<style>
+:root{--navy:#14263f;--navy2:#1d385b;--blue:#2764a5;--bg:#f3f6fa;--card:#fff;--text:#1d2939;--muted:#718096;--line:#e6ebf1;--green:#16845b;--red:#c74747;--amber:#b7791f;--shadow:0 8px 24px rgba(20,38,63,.06)}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:255px;background:linear-gradient(180deg,var(--navy),#102039);color:#d9e3ef;padding:22px 15px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:3px 9px 25px;border-bottom:1px solid #ffffff20}.brand-mark{width:39px;height:39px;border-radius:12px;background:#e9a23b;color:#14263f;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;color:white;font-size:14px;letter-spacing:.3px}.brand small{color:#9fb0c5;font-size:11px}.nav{padding-top:19px;overflow:auto}.nav-label{font-size:10px;letter-spacing:1.2px;color:#8498b1;font-weight:800;padding:15px 12px 7px}.nav button{width:100%;border:0;background:transparent;color:#c9d5e4;padding:11px 12px;border-radius:9px;text-align:left;font-size:13px;margin:2px 0;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav button.active{box-shadow:inset 3px 0 #e9a23b}.side-foot{margin-top:auto;padding:15px 10px 2px;color:#8fa2ba;font-size:11px;border-top:1px solid #ffffff20}.main{margin-left:255px;width:calc(100% - 255px)}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}.user{font-size:12px;color:#526174;background:#f5f7fa;border:1px solid var(--line);padding:9px 13px;border-radius:20px}.content{padding:27px 30px 45px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}.page-head h1{margin:0 0 7px;font-size:23px;letter-spacing:-.4px}.page-head p{margin:0;color:var(--muted);font-size:13px}.date{font-size:12px;color:#637187;padding-top:7px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:18px 19px;min-height:119px}.stat-label{font-size:10px;font-weight:800;color:#7b8798;letter-spacing:.8px}.stat-value{font-size:27px;font-weight:750;letter-spacing:-.7px;margin:10px 0 4px}.stat-note{font-size:11px;color:var(--muted)}.stat-icon{float:right;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#eef4fb;font-size:16px}.panel{padding:19px;margin-bottom:17px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-title h3{font-size:14px;margin:0}.panel-title span{font-size:11px;color:var(--muted)}.grid-two{display:grid;grid-template-columns:1.3fr 1fr;gap:17px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.quick button{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:15px 12px;text-align:left;color:var(--text)}.quick button:hover{border-color:#9cb8d8;background:#f4f8fd}.quick b{display:block;font-size:12px;margin:7px 0 4px}.quick small{color:var(--muted);font-size:10px}.quick i{font-style:normal;font-size:19px}.bar-wrap{display:flex;align-items:end;gap:8px;height:150px;padding:10px 4px 0}.bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(35px,70%);background:linear-gradient(180deg,#6d9bc9,#2d669f);border-radius:5px 5px 2px 2px;min-height:3px}.bar-col small{font-size:10px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:10px;letter-spacing:.5px;color:#7b8798;background:#f8fafc;padding:11px 12px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:12px;border-bottom:1px solid #edf0f4}tbody tr:hover{background:#fbfcfe}.empty{text-align:center;color:#8793a3;padding:28px!important}.btn{border:0;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}.primary{background:var(--navy2);color:white}.primary:hover{background:#244b78}.secondary{background:#eef2f7;color:#40536b}.danger{background:#fff0f0;color:var(--red)}.small-btn{padding:6px 9px;font-size:11px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar input,.toolbar select{min-width:170px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#58677a}.field input,.field select,.field textarea,.toolbar input,.toolbar select{border:1px solid #dce3eb;border-radius:8px;padding:10px 11px;background:white;color:var(--text);outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7199c4;box-shadow:0 0 0 3px #eaf1f9}.field textarea{min-height:70px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.badge{display:inline-block;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:700}.ok{background:#e8f6ef;color:#16845b}.warn{background:#fff4df;color:#a46b12}.info{background:#edf4fc;color:#32689f}.muted{color:var(--muted)}.notice{border:1px solid #f0dfb9;background:#fff9eb;color:#805b1b;padding:12px 14px;border-radius:9px;font-size:11px;line-height:1.6;margin-bottom:16px}.modal-back{display:none;position:fixed;inset:0;background:#101d2e80;z-index:10;align-items:center;justify-content:center;padding:16px}.modal-back.open{display:flex}.modal{width:min(590px,100%);max-height:90vh;overflow:auto;background:white;border-radius:15px;padding:22px;box-shadow:0 20px 60px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:17px;margin:0}.x{border:0;background:#f1f3f6;border-radius:8px;width:30px;height:30px}.toast{position:fixed;bottom:22px;right:22px;background:#172b45;color:#fff;padding:12px 16px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none;border:0;background:#eef2f7;border-radius:8px;padding:8px}.footnote{font-size:11px;color:var(--muted);line-height:1.6}.meter{height:8px;border-radius:20px;background:#edf1f5;overflow:hidden;margin-top:9px}.meter span{display:block;height:100%;background:#3a8b69;border-radius:20px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}@media(max-width:720px){.sidebar{transform:translateX(-100%);transition:.22s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.topbar{padding:0 15px;height:60px}.mobile-menu{display:block}.content{padding:20px 14px 35px}.page-head h1{font-size:20px}.stats{gap:9px}.stat{padding:14px;min-height:105px}.stat-value{font-size:22px}.quick{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.page-head{flex-direction:column}.date{padding:0}}
+ 
+:root{--navy:#005baa;--navy2:#006fbd;--blue:#008bd2;--bg:#f2f7fc;--card:#fff;--text:#172b43;--muted:#6d8095;--line:#dce8f3;--green:#16845b;--red:#c74747;--amber:#b7791f;--shadow:0 8px 24px rgba(0,76,145,.07)}
+.sidebar{background:linear-gradient(180deg,#005baa 0%,#004b91 100%)}
+.brand{gap:9px;padding:3px 8px 23px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:#fff;color:#0069b4;font-size:17px;box-shadow:0 3px 10px #003e7b55}
+.brand strong{font-size:11px;letter-spacing:.25px}
+.brand small{font-size:10px;color:#c6e5ff;letter-spacing:.7px}
+.nav button.active{box-shadow:inset 3px 0 #8bd7ff;background:#ffffff22}
+.nav button:hover{background:#ffffff18}
+/* Penyempurnaan navigasi dan ikon dashboard */
+.nav button{font-size:14.5px;font-weight:600;letter-spacing:.05px;padding-top:12px;padding-bottom:12px}
+.nav-label{font-size:10.5px}
+.nav-ico{width:29px;height:29px;min-width:29px;border-radius:9px;display:inline-grid;place-items:center;background:#ffffff;color:#fff;box-shadow:0 2px 6px #003e7b30}
+.nav-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-ico.green{background:#e2f8ed;color:#13965d}.nav-ico.orange{background:#fff0df;color:#e17a19}.nav-ico.violet{background:#f0eaff;color:#8056cf}.nav-ico.blue{background:#e4f2ff;color:#1680c5}.nav-ico.teal{background:#ddf7f4;color:#12958b}.nav-ico.yellow{background:#fff5d9;color:#c28a12}.nav-ico.pink{background:#ffe8ef;color:#d6537c}
+.stat-icon{width:39px;height:39px;border-radius:12px;background:#eaf5ff;color:#087fc4;font-size:0;box-shadow:0 3px 9px #087fc41c}
+.stat-icon svg{width:23px;height:23px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stat:nth-child(1) .stat-icon{background:#e5f4ff;color:#087fc4}.stat:nth-child(2) .stat-icon{background:#e5f8ee;color:#15945c}.stat:nth-child(3) .stat-icon{background:#fff0e4;color:#e17b24}.stat:nth-child(4) .stat-icon{background:#f0eaff;color:#8056cf}
+.side-foot{color:#c4e2fb}
+.primary{background:#006fbd}
+.primary:hover{background:#005baa}
+.stat-icon{background:#e8f4ff;color:#006fbd}
+.bar{background:linear-gradient(180deg,#35a9e8,#006fbd)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#3b9cda;box-shadow:0 0 0 3px #e6f4ff}
+.dashboard-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:stretch}
+.dashboard-grid .panel{margin:0;min-width:0}
+.dashboard-grid .full-panel{grid-column:1/-1}
+.price-highlight{min-height:130px;display:flex;flex-direction:column;justify-content:center;padding:8px 4px}
+.price-caption{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--muted)}
+.price-value{font-size:29px;font-weight:800;color:#006fbd;margin:10px 0 5px}
+.price-meta{font-size:11px;color:var(--muted)}
+.plan-entry label{display:block;font-size:11px;font-weight:700;color:#58677a;margin:4px 0 8px}
+.plan-controls{display:flex;gap:8px}
+.plan-controls input{min-width:0;flex:1;border:1px solid #dce3eb;border-radius:8px;padding:10px 11px;font-size:12px}
+.plan-note{font-size:11px}
+.weekly-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.week-box{background:#f3f8fd;border:1px solid #e0edf8;border-radius:10px;padding:13px 10px}
+.week-box span{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.week-box b{display:block;font-size:17px;margin-top:8px;color:#005baa}
+.week-box small{font-size:10px;color:var(--muted)}
+@media(max-width:1050px){.dashboard-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.dashboard-grid{grid-template-columns:1fr}.dashboard-grid .full-panel{grid-column:auto}.weekly-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-controls{flex-wrap:wrap}.plan-controls input{flex-basis:100%}}
+
+/* Revisi tata letak responsif dan identitas visual */
+.brand-mark{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:linear-gradient(145deg,#ffffff,#e9f5ff);display:grid;place-items:center;box-shadow:0 5px 16px #002e6655;border:1px solid #ffffff88}
+.brand-mark svg{width:37px;height:37px;display:block}
+.brand strong{font-size:12px;line-height:1.25;letter-spacing:.35px}
+.brand small{display:block;margin-top:3px;font-size:10px;letter-spacing:1px;color:#c4e7ff}
+.nav button{gap:10px;min-height:43px}
+.nav-ico{width:27px;height:27px;flex:0 0 27px;border-radius:8px;display:grid;place-items:center;background:#ffffff18}
+.nav-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-ico.cyan{color:#7be2ff;background:#0d8cc655}.nav-ico.dashboard-color{background:linear-gradient(145deg,#ffffff,#d9efff);box-shadow:0 2px 8px #002e6640}.nav-ico.dashboard-color svg{width:22px;height:22px;stroke:none}.nav-ico.green{color:#7df0b0;background:#159d6b44}.nav-ico.orange{color:#ffc17d;background:#d8782544}.nav-ico.violet{color:#d5b4ff;background:#8551c844}.nav-ico.blue{color:#9dcaff;background:#367bd144}.nav-ico.teal{color:#8ce9dc;background:#139c9144}.nav-ico.yellow{color:#ffe18a;background:#c18b2544}.nav-ico.pink{color:#ffb2d0;background:#c94d8144}
+.nav button.active .nav-ico{background:#ffffff28;filter:brightness(1.15)}
+.plan-summary-card{padding:14px 16px;min-height:126px}
+.plan-summary-card .panel-title{margin-bottom:9px;align-items:flex-start}
+.plan-summary-card .panel-title h3{font-size:clamp(11px,1vw,13px);line-height:1.25}
+.plan-summary-card .panel-title span{font-size:10px;white-space:nowrap}
+.plan-summary{display:flex;align-items:center;min-height:48px}
+.plan-summary-value{font-size:clamp(17px,2vw,23px);font-weight:800;color:#006fbd;line-height:1.2}
+.plan-summary-note{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+.dashboard-grid > .panel:first-child{grid-column:1/-1}
+.weekly-panel{grid-column:1/-1}
+.weekly-panel .panel-title{flex-wrap:nowrap;gap:8px}
+.weekly-panel .panel-title h3{font-size:clamp(12px,1.15vw,14px);white-space:nowrap}
+.weekly-panel .panel-title span{white-space:nowrap;flex:0 0 auto}
+.weekly-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.week-box{min-width:0;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.week-box span{font-size:11px;white-space:nowrap}
+.week-box b{font-size:clamp(14px,1.4vw,18px);margin:0;white-space:nowrap}
+.week-box small{font-size:10px;white-space:nowrap}
+.receive-plan-panel{padding:17px 19px}
+.receive-plan-controls{display:flex;align-items:flex-end;gap:12px;max-width:620px}
+.receive-plan-controls .field{flex:1;min-width:0}
+.receive-plan-controls .btn{height:37px;white-space:nowrap}
+.receive-plan-panel .footnote{margin-top:9px}
+@media (orientation:portrait) and (min-width:721px){.content{padding:22px 20px}.dashboard-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.weekly-grid{gap:8px}.week-box{padding:12px 10px;gap:6px}.week-box small{font-size:9px}}
+@media(max-width:720px){.brand-mark{width:39px;height:39px;flex-basis:39px}.brand-mark svg{width:34px;height:34px}.dashboard-grid{grid-template-columns:minmax(0,1fr)}.weekly-panel{grid-column:auto}.weekly-panel .panel-title h3{font-size:12px;white-space:normal}.weekly-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.week-box{padding:11px 10px;flex-wrap:wrap;justify-content:space-between}.week-box span{font-size:10px}.week-box b{font-size:15px}.week-box small{font-size:9px}.plan-summary-card{min-height:105px}.receive-plan-controls{align-items:stretch;flex-direction:column}.receive-plan-controls .btn{align-self:flex-end}}
+@media(max-width:390px){.weekly-panel .panel-title{align-items:flex-start}.weekly-panel .panel-title h3{max-width:70%;font-size:11px}.weekly-panel .panel-title span{font-size:10px}.weekly-grid{gap:7px}.week-box{padding:10px 8px}.week-box small{width:100%}}
+
+
+/* Ikon dashboard: ilustrasi berwarna, tanpa siluet */
+.dashboard-stats .stat{position:relative;overflow:hidden;padding-top:20px}
+.dashboard-stats .stat::after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-34px;top:-38px;background:currentColor;opacity:.045;pointer-events:none}
+.dashboard-stats .stat-icon{float:right;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:0;box-shadow:0 7px 17px rgba(25,65,105,.10);border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 14%,transparent)}
+.dashboard-stats .stat-icon svg{width:29px;height:29px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-stats .stat-stock .stat-icon{background:linear-gradient(145deg,#e6f4ff,#cde8ff);color:#087fc4}
+.dashboard-stats .stat-in .stat-icon{background:linear-gradient(145deg,#e4faef,#c9f1dc);color:#13945d}
+.dashboard-stats .stat-out .stat-icon{background:linear-gradient(145deg,#fff0e3,#ffdfc4);color:#df7823}
+.dashboard-stats .stat-days .stat-icon{background:linear-gradient(145deg,#f1eaff,#dfd0ff);color:#8056cf}
+@media(max-width:720px){.dashboard-stats .stat-icon{width:42px;height:42px;border-radius:13px}.dashboard-stats .stat-icon svg{width:26px;height:26px}}
+</style>
+
+<style id="bensin-account-menu-style">
+.user{cursor:pointer;font:inherit;font-size:12px;color:#526174;background:#f5f7fa;border:1px solid var(--line);padding:9px 13px;border-radius:20px}
+#bensinAccountMenu[hidden],#bensinAppGate[hidden]{display:none!important}
+#bensinAccountMenu{position:fixed;inset:0;z-index:10020;pointer-events:none}
+.bensin-account-card{position:fixed;top:0;left:0;min-width:125px;padding:5px;background:#fff;color:#1d2939;border:1px solid #e6ebf1;border-radius:10px;box-shadow:0 8px 22px #10203925;pointer-events:auto;animation:bensinDrop .2s ease both}
+.bensin-account-card button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:7px;padding:10px 13px;color:inherit;font-size:14px}
+.bensin-account-card button:hover{background:#f1f5f9}
+@keyframes bensinDrop{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+#bensinAppGate{position:fixed;inset:0;z-index:30000;background:rgba(10,25,42,.94);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center;font:600 15px system-ui}
+#bensinAppGate .gate-card{max-width:360px;line-height:1.6}
+#bensinAppGate .gate-spin{width:30px;height:30px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;margin:0 auto 14px;animation:bensinSpin .8s linear infinite}
+@keyframes bensinSpin{to{transform:rotate(360deg)}}
+</style>
+<style id="bensin-edit-actions-style">
+td .small-btn{margin:2px 3px 2px 0}
+</style>
+</head>
+<body>
+<div id="bensinAppGate"><div class="gate-card"><div class="gate-spin"></div><div id="bensinGateMessage">Memeriksa sesi akun…</div></div></div>
+<div id="bensinAccountMenu" hidden role="menu" aria-label="Menu akun BENSIN"><div class="bensin-account-card"><button type="button" id="bensinSwitchSolarBtn">SOLAR</button><button type="button" id="bensinLogoutBtn">Keluar</button></div></div>
+<div class="app">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><defs><linearGradient id="pumpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset=".52" stop-color="#ff8a35"/><stop offset="1" stop-color="#ef4f64"/></linearGradient></defs><rect x="9" y="7" width="23" height="34" rx="5" fill="url(#pumpGrad)"/><rect x="13" y="11" width="15" height="12" rx="2" fill="#fff"/><path d="M16 15h9M16 19h6" stroke="#0878c9" stroke-width="2" stroke-linecap="round"/><path d="M32 15h4l4 5v12a3 3 0 0 1-6 0V22h-2" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 28h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><strong>PT SAWIT JAYA ABADI 2</strong><small>BENSIN CONTROL CENTER</small></div></div>
+<nav class="nav" id="nav">
+<div class="nav-label">MENU UTAMA</div><button class="active" data-page="dashboard"><span class="nav-ico dashboard-color"><svg viewBox="0 0 28 28" aria-hidden="true">
+<rect x="2.5" y="3" width="23" height="22" rx="5" fill="#eaf6ff" stroke="#8bd4ff" stroke-width="1"/>
+<rect x="5.5" y="6" width="17" height="4" rx="1.5" fill="#087fc4"/>
+<circle cx="8" cy="8" r=".8" fill="#fff"/><circle cx="11" cy="8" r=".8" fill="#ffd15c"/>
+<rect x="6" y="13" width="6" height="9" rx="1.5" fill="#18a66a"/>
+<rect x="14" y="17" width="3" height="5" rx="1" fill="#ff9b35"/>
+<rect x="18.5" y="14" width="3.5" height="8" rx="1" fill="#ed5d72"/>
+<path d="M6 11.5h16" stroke="#b7d9ed" stroke-width=".8"/>
+</svg></span> Dashboard</button>
+<div class="nav-label">TRANSAKSI</div><button data-page="receive"><span class="nav-ico green"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span> Penerimaan Bensin</button><button data-page="issue"><span class="nav-ico orange"><svg viewBox="0 0 24 24"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"/></svg></span> Pengeluaran Bensin</button>
+<div class="nav-label">PENGELOLAAN</div><button data-page="allocation"><span class="nav-ico violet"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.5-5 6-5s6 1.8 6 5M17 8h4m-2-2v4"/></svg></span> Alokasi Karyawan</button><button data-page="vehicles"><span class="nav-ico blue"><svg viewBox="0 0 24 24"><path d="m4 14 2-6h12l2 6v5h-2v-2H6v2H4zM6 14h12M7 17h.01M17 17h.01"/></svg></span> Kendaraan Operasional</button>
+<div class="nav-label">PERSEDIAAN</div><button data-page="stock"><span class="nav-ico teal"><svg viewBox="0 0 24 24"><path d="M4 6 12 3l8 3-8 3zM4 6v12l8 3 8-3V6M12 9v12"/></svg></span> Stok & Stock Opname</button>
+<div class="nav-label">INFORMASI</div><button data-page="reports"><span class="nav-ico yellow"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m6 7H2"/></svg></span> Laporan & Analitik</button>
+<div class="nav-label">SISTEM</div><button data-page="backup"><span class="nav-ico pink"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span> Data & Cadangan</button>
+</nav><div class="side-foot">PT SAWIT JAYA ABADI 2</div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" onclick="toggleSide()">☰</button><div class="crumb">PT SAWIT JAYA ABADI 2 <span style="color:#b4bdc9">/</span> <b id="crumb">Dashboard</b></div></div><button type="button" class="user" id="bensinAccountIdentity" aria-haspopup="true" aria-expanded="false">● &nbsp; <span id="bensinAccountIdentityText">Akun</span> &nbsp;⌄</button></header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+<div class="page-head"><div><h1>Dashboard</h1><p>Pemantauan penerimaan, pengeluaran, harga, dan persediaan bensin.</p></div><div class="date" id="today"></div></div>
+<div class="stats dashboard-stats">
+  <div class="stat stat-stock"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 48 48">
+  <defs><linearGradient id="saldoA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18b6d8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+  <circle cx="24" cy="24" r="21" fill="#dff5ff"/>
+  <path d="M24 7C19 15 12 21 12 29a12 12 0 0 0 24 0c0-8-7-14-12-22Z" fill="url(#saldoA)"/>
+  <path d="M18 30c1 4 4 6 8 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="34" cy="13" r="5" fill="#ffd166"/><path d="m34 10 1.1 2.1 2.4.4-1.8 1.7.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.8-1.7 2.4-.4Z" fill="#fff"/>
+</svg></span><div class="stat-label">SALDO BENSIN</div><div class="stat-value" id="stat-stock">0 L</div><div class="stat-note">Persediaan tersedia saat ini</div></div>
+  <div class="stat stat-in"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="21" fill="#e3f8eb"/>
+  <rect x="11" y="13" width="23" height="25" rx="4" fill="#21a66b"/>
+  <path d="M16 19h13M16 24h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M31 10h5a3 3 0 0 1 3 3v15" fill="none" stroke="#128354" stroke-width="3" stroke-linecap="round"/>
+  <path d="m34 25 5 5 5-5" fill="none" stroke="#128354" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="34" r="3" fill="#ffd166"/>
+</svg></span><div class="stat-label">PENERIMAAN __BULAN_AKTIF__</div><div class="stat-value" id="stat-in">0 L</div><div class="stat-note">Total bensin diterima</div></div>
+  <div class="stat stat-out"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="21" fill="#fff0e5"/>
+  <rect x="10" y="12" width="25" height="24" rx="5" fill="#f28b35"/>
+  <path d="M16 18h13M16 23h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M30 29h10m-4-4 4 4-4 4" fill="none" stroke="#d65f21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="34" r="3" fill="#ffd166"/>
+</svg></span><div class="stat-label">PENGELUARAN __BULAN_AKTIF__</div><div class="stat-value" id="stat-out">0 L</div><div class="stat-note">Total bensin disalurkan</div></div>
+  <div class="stat stat-days"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="21" fill="#f0eaff"/>
+  <rect x="10" y="12" width="28" height="26" rx="6" fill="#8061d8"/>
+  <path d="M10 20h28" stroke="#fff" stroke-width="2.5"/>
+  <path d="M17 9v7m14-7v7" stroke="#6243bc" stroke-width="3" stroke-linecap="round"/>
+  <rect x="16" y="25" width="6" height="6" rx="2" fill="#a8f0d0"/>
+  <path d="m25 29 3 3 6-7" fill="none" stroke="#ffe082" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span><div class="stat-label">ESTIMASI KETAHANAN STOK</div><div class="stat-value" id="stat-days">—</div><div class="stat-note" id="stat-days-note">Perkiraan berdasarkan rata-rata pemakaian</div></div>
+</div>
+<div class="dashboard-grid">
+  <div class="panel"><div class="panel-title"><h3 id="receipt-month-title">Rincian Penerimaan Desember 2026</h3><span>Data bulan berjalan</span></div>
+    <div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>REFERENSI</th><th>VOLUME</th><th>HARGA/LITER</th><th>NILAI PENERIMAAN</th></tr></thead><tbody id="dashboard-receipts"><tr><td colspan="5" class="empty">Belum ada penerimaan __BULAN_AKTIF__.</td></tr></tbody></table></div>
+  </div>
+  <div class="panel"><div class="panel-title"><h3>Harga Terakhir Penerimaan BBM</h3><span>Harga per liter</span></div>
+    <div class="price-highlight"><div class="price-caption">HARGA TERAKHIR TERCATAT</div><div class="price-value" id="last-price">Belum tersedia</div><div class="price-meta" id="last-price-meta">Masukkan harga pada transaksi penerimaan</div></div>
+  </div>
+  <div class="panel plan-summary-card"><div class="panel-title"><h3 id="plan-title">Rencana Penerimaan BBM Desember 2026</h3><span>Target <span id="plan-target-month">Desember</span></span></div>
+    <div class="plan-summary"><div class="plan-summary-value" id="plan-display">Belum ditetapkan</div><div class="plan-summary-note" id="plan-note">Atur target melalui menu Penerimaan Bensin.</div></div>
+  </div>
+  <div class="panel weekly-panel"><div class="panel-title"><h3 id="weekly-title">Pengeluaran Mingguan Desember 2026</h3><span>Liter</span></div>
+    <div class="weekly-grid" id="weekly-expenses"></div>
+  </div>
+  <div class="panel full-panel"><div class="panel-title"><h3 id="usage-title">Rekap Pemakaian Bensin Desember 2026</h3><span>Pengelompokan berdasarkan penerima</span></div>
+    <div class="table-wrap"><table><thead><tr><th>PENERIMA / UNIT</th><th>KATEGORI</th><th>JUMLAH PENYALURAN</th><th>TOTAL PEMAKAIAN</th></tr></thead><tbody id="dashboard-usage"><tr><td colspan="4" class="empty">Belum ada pemakaian __BULAN_AKTIF__.</td></tr></tbody></table></div>
+  </div>
+</div>
+</section>
+<section class="page" id="page-receive"><div class="page-head"><div><h1>Penerimaan Bensin</h1><p>Catat pembelian, target penerimaan, dan bensin yang masuk ke penyimpanan gudang.</p></div><button class="btn primary" onclick="showForm('receive')">＋ Tambah Penerimaan</button></div>
+<div class="panel receive-plan-panel"><div class="panel-title"><h3 id="receive-plan-title">Rencana Penerimaan BBM Desember 2026</h3><span>Pengaturan target bulanan</span></div><div class="receive-plan-controls"><div class="field"><label for="receive-plan-liters">Target penerimaan __BULAN_AKTIF__ (Liter)</label><input id="receive-plan-liters" type="number" min="0" step="0.01" placeholder="Masukkan target penerimaan"></div><button class="btn primary" onclick="savePlan()">Simpan Rencana</button></div><div class="footnote" id="receive-plan-note">Target ini akan ditampilkan pada dashboard.</div></div><div class="notice">Pencatatan menggunakan volume aktual yang diterima. Kapasitas drum 230 liter hanya menjadi acuan; saldo tetap dihitung dalam liter dan tidak menganggap setiap drum selalu penuh.</div><div class="panel"><div class="toolbar"><input id="search-receive" placeholder="Cari nomor dokumen / pemasok..." oninput="renderTable('receive')"></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>TANGGAL</th><th>NO. DOKUMEN</th><th>PEMASOK</th><th>VOLUME</th><th>HARGA/LITER</th><th>NILAI</th><th>KETERANGAN</th><th>AKSI</th></tr></thead><tbody id="table-receive"></tbody></table></div></div></section>
+<section class="page" id="page-issue"><div class="page-head"><div><h1>Pengeluaran Bensin</h1><p>Catat penyaluran bensin kepada karyawan atau kendaraan operasional.</p></div><button class="btn primary" onclick="showForm('issue')">＋ Tambah Pengeluaran</button></div><div class="notice">Pengeluaran dicatat berdasarkan liter aktual yang diserahkan petugas. Alokasi karyawan akan mengurangi sisa kuota bulanan; penyaluran di atas kuota ditandai sebagai pengecualian untuk dikendalikan petugas gudang.</div><div class="panel"><div class="toolbar"><input id="search-issue" placeholder="Cari nama penerima / kendaraan..." oninput="renderTable('issue')"></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>TANGGAL</th><th>PENERIMA</th><th>KATEGORI</th><th>VOLUME</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="table-issue"></tbody></table></div></div></section>
+<section class="page" id="page-allocation"><div class="page-head"><div><h1>Alokasi Karyawan</h1><p>Atur kuota bulanan dan pantau pemakaian bensin karyawan.</p></div><button class="btn primary" onclick="showForm('allocation')">＋ Tambah Alokasi</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>NAMA KARYAWAN</th><th>JABATAN</th><th>ALOKASI / BULAN</th><th>TERPAKAI __BULAN_AKTIF__</th><th>SISA KUOTA</th><th>AKSI</th></tr></thead><tbody id="table-allocation"></tbody></table></div></div><p class="footnote">Contoh kuota awal dapat disesuaikan oleh pengelola. Pengeluaran aktual menjadi dasar pengurangan kuota.</p></section>
+<section class="page" id="page-vehicles"><div class="page-head"><div><h1>Kendaraan Operasional</h1><p>Daftar unit kendaraan yang menerima penyaluran bensin.</p></div><button class="btn primary" onclick="showForm('vehicle')">＋ Tambah Kendaraan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>NOMOR POLISI / KODE</th><th>JENIS KENDARAAN</th><th>PENGGUNA / UNIT</th><th>KETERANGAN</th><th>AKSI</th></tr></thead><tbody id="table-vehicle"></tbody></table></div></div></section>
+<section class="page" id="page-stock"><div class="page-head"><div><h1>Stok & Stock Opname</h1><p>Pantau saldo bensin dan lakukan pencocokan stok fisik.</p></div><button class="btn primary" onclick="showForm('stocktake')">＋ Catat Stock Opname</button></div><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><div class="stat-label">SALDO MENURUT SISTEM</div><div class="stat-value" id="stock-system">0 L</div><div class="stat-note">Penerimaan dikurangi pengeluaran</div></div><div class="stat"><div class="stat-label">ESTIMASI KETAHANAN STOK</div><div class="stat-value" id="stock-days-page">—</div><div class="stat-note">Berdasarkan rata-rata pemakaian 30 hari</div></div></div><div class="panel"><div class="panel-title"><h3>Riwayat Stock Opname</h3><span>Hasil pemeriksaan fisik</span></div><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>STOK SISTEM</th><th>STOK FISIK</th><th>SELISIH</th><th>PETUGAS</th><th>CATATAN</th></tr></thead><tbody id="table-stocktake"></tbody></table></div></div></section>
+<section class="page" id="page-reports"><div class="page-head"><div><h1>Laporan & Analitik</h1><p>Rekap penerimaan dan pengeluaran bensin berdasarkan periode.</p></div><button class="btn secondary" onclick="exportCSV()">⇩ Ekspor CSV</button></div><div class="panel"><div class="toolbar"><label class="muted" style="font-size:12px">Periode mulai</label><input type="date" id="report-from"><label class="muted" style="font-size:12px">sampai</label><input type="date" id="report-to"><button class="btn primary" onclick="renderReports()">Tampilkan</button></div><div class="stats" style="margin:18px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stat-label">TOTAL PENERIMAAN</div><div class="stat-value" id="report-in">0 L</div></div><div class="stat"><div class="stat-label">TOTAL PENGELUARAN</div><div class="stat-value" id="report-out">0 L</div></div><div class="stat"><div class="stat-label">SELISIH PERIODE</div><div class="stat-value" id="report-net">0 L</div></div></div></div><div class="panel"><div class="panel-title"><h3>Rincian Transaksi Periode</h3></div><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>JENIS</th><th>URAIAN</th><th>VOLUME</th></tr></thead><tbody id="report-rows"></tbody></table></div></div></section>
+<section class="page" id="page-backup"><div class="page-head"><div><h1>Data & Cadangan</h1><p>Kelola data aplikasi Bensin yang tersimpan pada browser ini.</p></div></div><div class="notice"><b>Informasi penting:</b> Data transaksi BENSIN disimpan pada database Supabase khusus BENSIN (bensin_sja2_data). Salinan lokal browser hanya digunakan sebagai cache sementara.</div><div class="panel"><div class="panel-title"><h3>Cadangan Data</h3></div><p class="footnote">Unduh file JSON untuk menyimpan salinan seluruh transaksi, alokasi, kendaraan, dan stock opname. File tersebut dapat diimpor kembali pada aplikasi ini.</p><div class="toolbar"><button class="btn primary" onclick="backupData()">⇩ Unduh Backup JSON</button><label class="btn secondary" for="restore-file">⇧ Pulihkan Backup JSON</label><input type="file" id="restore-file" accept="application/json" hidden onchange="restoreData(event)"></div></div><div class="panel"><div class="panel-title"><h3>Zona Pengaturan Data</h3></div><p class="footnote">Hapus seluruh data lokal aplikasi Bensin pada browser ini. Tindakan ini tidak dapat dibatalkan kecuali tersedia file backup.</p><button class="btn danger" onclick="clearData()">Hapus Seluruh Data Lokal</button></div></section>
+</div></main></div>
+<div class="modal-back" id="modal"><div class="modal"><div class="modal-head"><h2 id="modal-title">Form</h2><button class="x" onclick="closeModal()">✕</button></div><form id="modal-form" onsubmit="saveForm(event)"><div id="modal-fields" class="field-grid"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Batal</button><button type="submit" class="btn primary">Simpan Data</button></div></form></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const BENSIN_SUPABASE_URL='https://wzjgipobfibavlzklviy.supabase.co';
+const BENSIN_SUPABASE_KEY='sb_publishable_1a4jX8pD-_tsS0brSGTYZw_G3Gfqs9W';
+const bensinSupabase=window.supabase.createClient(BENSIN_SUPABASE_URL,BENSIN_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'sb-wzjgipobfibavlzklviy-auth-token'}});
+const BENSIN_TABLE='bensin_sja2_data';
+let bensinCloudReady=false,bensinSaveQueue=Promise.resolve(),bensinUser=null;
+function bensinGate(message){const el=document.getElementById('bensinGateMessage');if(el)el.textContent=message;}
+function readBensinPlans(){const plans={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sja2_bensin_plan_'))plans[k.slice('sja2_bensin_plan_'.length)]=localStorage.getItem(k)||'';}return plans;}
+function restoreBensinPlans(plans){if(!plans||typeof plans!=='object')return;Object.entries(plans).forEach(([month,value])=>{if(/^\d{4}-\d{2}$/.test(month))localStorage.setItem('sja2_bensin_plan_'+month,String(value??''));});}
+function bensinAccountName(user){const m=user?.user_metadata||{};return String(m.full_name||m.name||m.username||(user?.email||'Akun').split('@')[0]).trim()||'Akun';}
+function updateBensinAccount(user){bensinUser=user;const name=bensinAccountName(user);const text=document.getElementById('bensinAccountIdentityText');if(text)text.textContent=name;const btn=document.getElementById('bensinAccountIdentity');if(btn)btn.title=(user?.email?name+' · '+user.email:name);}
+async function saveBensinCloud(){if(!bensinCloudReady)return;bensinSaveQueue=bensinSaveQueue.then(async()=>{const {data:{user},error:userError}=await bensinSupabase.auth.getUser();if(userError)throw userError;if(!user)throw new Error('Sesi login tidak ditemukan.');const {error}=await bensinSupabase.from(BENSIN_TABLE).upsert({id:'shared',rows:{...db,plans:readBensinPlans()},updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;});return bensinSaveQueue;}
+async function bootstrapBensin(){
+ try{
+  const {data:{session},error}=await bensinSupabase.auth.getSession();if(error)throw error;
+  if(!session?.user){bensinGate('Sesi akun tidak ditemukan. Mengarahkan ke halaman login…');setTimeout(()=>window.location.replace('index.html'),500);return;}
+  updateBensinAccount(session.user);bensinGate('Menghubungkan database BENSIN…');
+  const {data,error:readError}=await bensinSupabase.from(BENSIN_TABLE).select('rows').eq('id','shared').maybeSingle();if(readError)throw readError;
+  if(data&&data.rows&&typeof data.rows==='object'){
+    const remote=data.rows;
+    db={receipts:Array.isArray(remote.receipts)?remote.receipts:[],issues:Array.isArray(remote.issues)?remote.issues:[],allocations:Array.isArray(remote.allocations)?remote.allocations:[],vehicles:Array.isArray(remote.vehicles)?remote.vehicles:[],stocktakes:Array.isArray(remote.stocktakes)?remote.stocktakes:[]};
+    restoreBensinPlans(remote.plans);localStorage.setItem(KEY,JSON.stringify(db));
+  }else{
+    // Migrasi satu kali: pertahankan data lokal BENSIN yang sudah ada jika tabel cloud masih kosong.
+    const {error:writeError}=await bensinSupabase.from(BENSIN_TABLE).upsert({id:'shared',rows:{...db,plans:readBensinPlans()},updated_at:new Date().toISOString()},{onConflict:'id'});if(writeError)throw writeError;
+  }
+  bensinCloudReady=true;refreshAll();
+  const gate=document.getElementById('bensinAppGate');if(gate)gate.hidden=true;
+ }catch(e){console.error('BENSIN cloud:',e);bensinGate('Gagal menghubungkan database BENSIN: '+(e.message||e)+'. Periksa izin akses tabel dan kebijakan RLS Supabase.');}
+}
+</script>
+<script>
+const KEY='sja2_bensin_standalone_v1';const blank={receipts:[],issues:[],allocations:[],vehicles:[],stocktakes:[]};let db=loadDB(),formType='',editId=null;
+function loadDB(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(blank)}}function persist(){localStorage.setItem(KEY,JSON.stringify(db));refreshAll();if(bensinCloudReady)saveBensinCloud().catch(e=>{console.error(e);toast('Gagal menyimpan ke database BENSIN: '+(e.message||e))})}function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}function fmt(n){return (Number(n)||0).toLocaleString('id-ID',{maximumFractionDigits:2})}function liters(n){return fmt(n)+' L'}function today(){return new Date().toISOString().slice(0,10)}function monthKey(d=today()){return d.slice(0,7)}function sum(a){return a.reduce((s,x)=>s+Number(x.liters||0),0)}function stock(){return sum(db.receipts)-sum(db.issues)}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}function toggleSide(){document.getElementById('sidebar').classList.toggle('open')}
+const names={dashboard:'Dashboard',receive:'Penerimaan Bensin',issue:'Pengeluaran Bensin',allocation:'Alokasi Karyawan',vehicles:'Kendaraan Operasional',stock:'Stok & Stock Opname',reports:'Laporan & Analitik',backup:'Data & Cadangan'};
+function openPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=names[p];document.getElementById('sidebar').classList.remove('open');if(p==='reports')renderReports();if(p==='stock')renderStock();}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)openPage(b.dataset.page)});
+function field(name,label,type='text',opts={}){let value=opts.value??'';let html=`<div class="field ${opts.full?'full':''}"><label>${label}</label>`;if(type==='select')html+=`<select name="${name}" ${opts.required===false?'':'required'} ${opts.onchange?`onchange="${opts.onchange}"`:''}>${(opts.options||[]).map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`;else if(type==='textarea')html+=`<textarea name="${name}" placeholder="${opts.placeholder||''}">${esc(value)}</textarea>`;else html+=`<input name="${name}" type="${type}" value="${esc(value)}" ${opts.step?`step="${opts.step}"`:''} ${opts.min!==undefined?`min="${opts.min}"`:''} placeholder="${opts.placeholder||''}" ${opts.required===false?'':'required'}>`;return html+'</div>'}
+function issueRecipientOptions(category,selected=''){
+ let options=[{value:'',label:category==='Karyawan'?'Pilih nama karyawan':'Pilih kendaraan operasional'}];
+ if(category==='Karyawan'){
+  db.allocations.forEach(a=>options.push({value:a.name,label:a.name+(a.role?' — '+a.role:'')}));
+ }else{
+  db.vehicles.forEach(v=>options.push({value:v.code,label:v.code+' — '+[v.kind,v.unit].filter(Boolean).join(' / ')}));
+ }
+ if(selected&&!options.some(o=>o.value===selected))options.push({value:selected,label:selected+' (data lama/tidak terdaftar)'});
+ return options;
+}
+function updateIssueRecipientOptions(category){
+ const select=document.querySelector('#modal-fields select[name="recipient"]');
+ if(!select)return;
+ const previous=select.value;
+ select.innerHTML=issueRecipientOptions(category,previous).map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+ select.value=previous;
+}
+function showForm(type,item=null){formType=type;editId=item?.id||null;let f='',title='';if(type==='receive'){title='Tambah Penerimaan Bensin';f=field('date','Tanggal','date',{value:item?.date||today()})+field('doc','Nomor Dokumen / Referensi','text',{value:item?.doc})+field('supplier','Pemasok','text',{value:item?.supplier})+field('liters','Volume Diterima (Liter)','number',{value:item?.liters,step:'0.01',min:0.01})+field('price','Harga per Liter (Rp)','number',{value:item?.price,step:'1',min:0})+field('officer','Petugas Penerima','text',{value:item?.officer})+field('note','Keterangan','textarea',{value:item?.note,full:true,required:false});}
+if(type==='issue'){title=item?'Edit Pengeluaran Bensin':'Tambah Pengeluaran Bensin';const category=item?.category||'Karyawan';f=field('date','Tanggal','date',{value:item?.date||today()})+field('category','Kategori Penerima','select',{value:category,onchange:'updateIssueRecipientOptions(this.value)',options:[{value:'Karyawan',label:'Karyawan'},{value:'Kendaraan',label:'Kendaraan Operasional'}]})+field('recipient','Nama Penerima','select',{value:item?.recipient||'',options:issueRecipientOptions(category,item?.recipient)})+field('liters','Volume Disalurkan (Liter)','number',{value:item?.liters,step:'0.01',min:0.01})+field('note','Keterangan / Keperluan','textarea',{value:item?.note,full:true,required:false});}
+if(type==='allocation'){title=item?'Edit Alokasi Karyawan':'Tambah Alokasi Karyawan';f=field('name','Nama Karyawan','text',{value:item?.name})+field('role','Jabatan','text',{value:item?.role})+field('quota','Alokasi Bulanan (Liter)','number',{value:item?.quota,step:'0.01',min:0.01})+field('note','Keterangan','text',{value:item?.note,required:false});}
+if(type==='vehicle'){title='Tambah Kendaraan Operasional';f=field('code','Nomor Polisi / Kode Unit','text',{value:item?.code})+field('kind','Jenis Kendaraan','text',{value:item?.kind})+field('unit','Pengguna / Unit','text',{value:item?.unit})+field('note','Keterangan','text',{value:item?.note,required:false});}
+if(type==='stocktake'){title='Catat Stock Opname';f=field('date','Tanggal Pemeriksaan','date',{value:today()})+field('physical','Stok Fisik Aktual (Liter)','number',{value:'',step:'0.01',min:0})+field('officer','Petugas Pemeriksa','text')+field('note','Catatan Pemeriksaan','textarea',{full:true,required:false});}
+document.getElementById('modal-title').textContent=title;document.getElementById('modal-fields').innerHTML=f;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}function saveForm(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());if(['receive','issue','allocation'].includes(formType))d.liters!==undefined?d.liters=Number(d.liters):null;if(formType==='allocation')d.quota=Number(d.quota);if(formType==='stocktake'){d.physical=Number(d.physical);d.system=stock();d.diff=d.physical-d.system;}if(formType==='issue'){const oldIssue=editId?db.issues.find(x=>x.id===editId):null;const availableStock=stock()+(oldIssue?Number(oldIssue.liters||0):0);if(d.liters>availableStock){toast('Stok tidak mencukupi. Transaksi tidak disimpan.');return}if(!d.recipient){toast('Pilih nama penerima atau kendaraan yang terdaftar.');return}if(d.category==='Karyawan'){let a=db.allocations.find(x=>x.name.toLowerCase()===d.recipient.toLowerCase());if(a){let used=sum(db.issues.filter(x=>x.id!==editId&&x.category==='Karyawan'&&x.recipient===a.name&&monthKey(x.date)===monthKey(d.date)));d.quotaStatus=(used+d.liters)>a.quota?'Melebihi kuota':'Dalam kuota';}}}
+let key={receive:'receipts',issue:'issues',allocation:'allocations',vehicle:'vehicles',stocktake:'stocktakes'}[formType];if(editId){let i=db[key].findIndex(x=>x.id===editId);if(i>=0)db[key][i]={...db[key][i],...d}}else db[key].push({id:id(),...d});persist();closeModal();toast('Data berhasil disimpan')}
+function removeItem(type,key){if(!confirm('Hapus data ini?'))return;db[key]=db[key].filter(x=>x.id!==type);persist();toast('Data dihapus')}
+function actionBtn(item,editType,key){return `${editType?`<button class="btn secondary small-btn" onclick="editItem('${item.id}','${editType}')">Edit</button> `:''}<button class="btn danger small-btn" onclick="removeItem('${item.id}','${key}')">Hapus</button>`}
+function editItem(itemId,type){const key={receive:'receipts',issue:'issues',allocation:'allocations'}[type];if(!key)return;const item=db[key].find(x=>x.id===itemId);if(item)showForm(type,item)}
+function renderTable(type){let key=type==='receive'?'receipts':'issues',arr=db[key],q=(document.getElementById('search-'+type)?.value||'').toLowerCase();arr=arr.filter(x=>JSON.stringify(x).toLowerCase().includes(q)).slice().sort((a,b)=>b.date.localeCompare(a.date));let html=arr.map(x=>type==='receive'?`<tr><td>${esc(x.date)}</td><td>${esc(x.doc)}</td><td>${esc(x.supplier)}</td><td><b>${liters(x.liters)}</b></td><td>${rupiah(x.price)}</td><td>${rupiah((Number(x.price)||0)*(Number(x.liters)||0))}</td><td>${esc(x.note||'-')}</td><td>${actionBtn(x,type,key)}</td></tr>`:`<tr><td>${esc(x.date)}</td><td>${esc(x.recipient)}</td><td>${esc(x.category)}</td><td><b>${liters(x.liters)}</b></td><td><span class="badge ${x.quotaStatus==='Melebihi kuota'?'warn':'ok'}">${esc(x.quotaStatus||'Tercatat')}</span></td><td>${actionBtn(x,type,key)}</td></tr>`).join('');document.getElementById('table-'+type).innerHTML=html||`<tr><td colspan="${type==='receive'?8:6}" class="empty">Belum ada data.</td></tr>`}
+function renderAlloc(){let rows=db.allocations.map(a=>{let used=sum(db.issues.filter(x=>x.category==='Karyawan'&&x.recipient===a.name&&monthKey(x.date)===monthKey()));return `<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.role)}</td><td>${liters(a.quota)}</td><td>${liters(used)}</td><td><span class="badge ${used>a.quota?'warn':'ok'}">${liters(a.quota-used)}</span></td><td>${actionBtn(a,'allocation','allocations')}</td></tr>`}).join('');document.getElementById('table-allocation').innerHTML=rows||'<tr><td colspan="6" class="empty">Belum ada alokasi karyawan.</td></tr>'}
+function renderVehicles(){let rows=db.vehicles.map(v=>`<tr><td><b>${esc(v.code)}</b></td><td>${esc(v.kind)}</td><td>${esc(v.unit)}</td><td>${esc(v.note||'-')}</td><td>${actionBtn(v,'','vehicles')}</td></tr>`).join('');document.getElementById('table-vehicle').innerHTML=rows||'<tr><td colspan="5" class="empty">Belum ada kendaraan.</td></tr>'}
+function renderStock(){document.getElementById('stock-system').textContent=liters(stock());const avg30=sum(db.issues.filter(x=>x.date>=new Date(Date.now()-30*86400000).toISOString().slice(0,10)))/30;document.getElementById('stock-days-page').textContent=avg30>0?Math.floor(Math.max(0,stock())/avg30)+' hari':'—';let rows=db.stocktakes.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${liters(x.system)}</td><td>${liters(x.physical)}</td><td><span class="badge ${x.diff<0?'warn':'info'}">${x.diff>0?'+':''}${liters(x.diff)}</span></td><td>${esc(x.officer)}</td><td>${esc(x.note||'-')}</td></tr>`).join('');document.getElementById('table-stocktake').innerHTML=rows||'<tr><td colspan="6" class="empty">Belum ada stock opname.</td></tr>'}
+function refreshAll(){renderDashboard();renderTable('receive');renderTable('issue');renderAlloc();renderVehicles();renderStock();renderReports()}
+function rupiah(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID',{maximumFractionDigits:0})}
+function monthLabel(date=new Date()){return date.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}
+
+function updateCurrentMonthLabels(){
+ const month=new Date().toLocaleDateString('id-ID',{month:'long'});
+ const title=month.toLocaleUpperCase('id-ID');
+ document.querySelectorAll('body *:not(script):not(style)').forEach(el=>{
+   el.childNodes.forEach(node=>{
+     if(node.nodeType===Node.TEXT_NODE && node.nodeValue.includes('__BULAN_AKTIF__')){
+       const parts=node.nodeValue.split('__BULAN_AKTIF__');
+       const frag=document.createDocumentFragment();
+       parts.forEach((part,i)=>{
+         if(part)frag.appendChild(document.createTextNode(part));
+         if(i<parts.length-1){
+           const span=document.createElement('span');
+           span.className='current-month-name';
+           span.textContent=title;
+           frag.appendChild(span);
+         }
+       });
+       node.parentNode.replaceChild(frag,node);
+     }
+   });
+ });
+ document.querySelectorAll('.current-month-name').forEach(el=>el.textContent=title);
+}
+
+function renderDashboard(){
+ const m=monthKey(), monthReceipts=db.receipts.filter(x=>monthKey(x.date)===m).sort((a,b)=>b.date.localeCompare(a.date));
+ const monthIssues=db.issues.filter(x=>monthKey(x.date)===m);
+ const title=monthLabel(new Date());
+ document.getElementById('receipt-month-title').textContent='Rincian Penerimaan '+title;
+ document.getElementById('plan-title').textContent='Rencana Penerimaan BBM '+title;
+ document.getElementById('plan-target-month').textContent=new Date().toLocaleDateString('id-ID',{month:'long'});
+ document.getElementById('weekly-title').textContent='Pengeluaran Mingguan '+title;
+ document.getElementById('usage-title').textContent='Rekap Pemakaian Bensin '+title;
+ document.getElementById('stat-stock').textContent=liters(stock());
+ document.getElementById('stat-in').textContent=liters(sum(monthReceipts));
+ document.getElementById('stat-out').textContent=liters(sum(monthIssues));
+ const history=db.issues.filter(x=>x.date>=new Date(Date.now()-30*86400000).toISOString().slice(0,10));
+ const avg=sum(history)/30;
+ document.getElementById('stat-days').textContent=avg>0?Math.floor(Math.max(0,stock())/avg)+' hari':'—';
+ document.getElementById('stat-days-note').textContent=avg>0?'Berdasarkan rata-rata pemakaian 30 hari terakhir':'Belum ada data pemakaian yang cukup';
+ document.getElementById('dashboard-receipts').innerHTML=monthReceipts.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.doc||x.supplier||'-')}</td><td>${liters(x.liters)}</td><td>${rupiah(x.price)}</td><td>${rupiah((Number(x.price)||0)*(Number(x.liters)||0))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada penerimaan __BULAN_AKTIF__.</td></tr>';
+ const last=db.receipts.filter(x=>Number(x.price)>0).slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+ document.getElementById('last-price').textContent=last?rupiah(last.price):'Belum tersedia';
+ document.getElementById('last-price-meta').textContent=last?'Tanggal '+last.date+' · '+liters(last.liters)+' diterima':'Masukkan harga pada transaksi penerimaan';
+ const planKey='sja2_bensin_plan_'+m, plan=localStorage.getItem(planKey)||'';
+ document.getElementById('plan-display').textContent=plan?liters(plan):'Belum ditetapkan';
+ document.getElementById('plan-note').textContent=plan?'Target penerimaan __BULAN_AKTIF__ telah ditetapkan.':'Atur target melalui menu Penerimaan Bensin.';
+ const targetInput=document.getElementById('receive-plan-liters');if(targetInput)targetInput.value=plan;
+ document.getElementById('receive-plan-title').textContent='Rencana Penerimaan BBM '+title;
+ const daysInMonth=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
+ const weekly=[{label:'Minggu 1',from:1,to:7},{label:'Minggu 2',from:8,to:14},{label:'Minggu 3',from:15,to:21},{label:'Minggu 4',from:22,to:daysInMonth}];
+ document.getElementById('weekly-expenses').innerHTML=weekly.map(w=>{let total=sum(monthIssues.filter(x=>{let d=Number(x.date.slice(8,10));return d>=w.from&&d<=w.to}));return `<div class="week-box"><span>${w.label}</span><b>${liters(total)}</b><small>Tanggal ${w.from}–${w.to}</small></div>`}).join('');
+ const grouped={};monthIssues.forEach(x=>{let k=(x.recipient||'Tidak disebutkan')+'|'+(x.category||'-');grouped[k]=(grouped[k]||0)+Number(x.liters||0)});
+ document.getElementById('dashboard-usage').innerHTML=Object.entries(grouped).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{let [name,category]=k.split('|');return `<tr><td><b>${esc(name)}</b></td><td>${esc(category)}</td><td>${monthIssues.filter(x=>(x.recipient||'Tidak disebutkan')+'|'+(x.category||'-')===k).length} kali</td><td><b>${liters(v)}</b></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Belum ada pemakaian __BULAN_AKTIF__.</td></tr>';
+ updateCurrentMonthLabels();
+}
+function savePlan(){const el=document.getElementById('receive-plan-liters');const raw=el?.value??'';if(raw.trim()===''){toast('Isi target penerimaan terlebih dahulu');return}const v=Number(raw);if(!Number.isFinite(v)||v<0){toast('Target tidak valid');return}localStorage.setItem('sja2_bensin_plan_'+monthKey(),String(v));if(bensinCloudReady)saveBensinCloud().catch(e=>toast('Gagal menyimpan rencana ke database: '+(e.message||e)));document.getElementById('receive-plan-note').textContent='Target penerimaan __BULAN_AKTIF__: '+liters(v);renderDashboard();toast('Rencana penerimaan disimpan')}
+function renderReports(){let from=document.getElementById('report-from').value||today().slice(0,7)+'-01',to=document.getElementById('report-to').value||today();let ins=db.receipts.filter(x=>x.date>=from&&x.date<=to),outs=db.issues.filter(x=>x.date>=from&&x.date<=to);document.getElementById('report-in').textContent=liters(sum(ins));document.getElementById('report-out').textContent=liters(sum(outs));document.getElementById('report-net').textContent=liters(sum(ins)-sum(outs));let rows=[...ins.map(x=>({date:x.date,type:'Penerimaan',desc:x.doc||x.supplier,liters:x.liters})),...outs.map(x=>({date:x.date,type:'Pengeluaran',desc:x.recipient,liters:x.liters}))].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('report-rows').innerHTML=rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type}</td><td>${esc(x.desc)}</td><td>${liters(x.liters)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Tidak ada transaksi pada periode ini.</td></tr>'}
+function exportCSV(){let rows=[['Tanggal','Jenis','Uraian','Volume Liter','Petugas']];db.receipts.forEach(x=>rows.push([x.date,'Penerimaan',x.doc||x.supplier,x.liters,x.officer]));db.issues.forEach(x=>rows.push([x.date,'Pengeluaran',x.recipient,x.liters,x.officer]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download('Laporan_Bensin_SJA2.csv',csv,'text/csv;charset=utf-8');}
+function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}function backupData(){download('Backup_Bensin_SJA2_'+today()+'.json',JSON.stringify(db,null,2),'application/json')}function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.receipts||!x.issues)throw 0;db={...blank,...x};persist();toast('Backup berhasil dipulihkan')}catch(err){toast('File backup tidak valid')}};r.readAsText(f);e.target.value=''}function clearData(){if(!confirm('Yakin menghapus semua data lokal Bensin? Pastikan backup sudah dibuat.'))return;db=structuredClone(blank);persist();toast('Seluruh data lokal dihapus')}
+document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('report-from').value=today().slice(0,7)+'-01';document.getElementById('report-to').value=today();refreshAll();
+</script>
+<script id="bensin-account-navigation-script">
+(()=>{
+ const menu=document.getElementById('bensinAccountMenu'),card=menu.querySelector('.bensin-account-card'),trigger=document.getElementById('bensinAccountIdentity');
+ trigger.addEventListener('click',()=>{if(!menu.hidden){menu.hidden=true;trigger.setAttribute('aria-expanded','false');return;}const r=trigger.getBoundingClientRect();menu.hidden=false;trigger.setAttribute('aria-expanded','true');card.style.left=Math.max(10,Math.min(innerWidth-card.offsetWidth-10,r.right-card.offsetWidth))+'px';card.style.top=(r.bottom+7)+'px';});
+ document.addEventListener('click',e=>{if(menu.hidden||e.target.closest('#bensinAccountIdentity')||e.target.closest('.bensin-account-card'))return;menu.hidden=true;trigger.setAttribute('aria-expanded','false')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}});
+ async function navigateSolar(){
+    menu.hidden=true;
+    trigger.disabled=true;
+    bensinGate('Memastikan sesi akun…');
+    document.getElementById('bensinAppGate').hidden=false;
+    try{
+      // Pastikan sesi tetap tersimpan saat berpindah aplikasi; jangan signOut atau menghapus token.
+      await bensinSaveQueue;
+      const {data:{session},error}=await bensinSupabase.auth.getSession();
+      if(error)throw error;
+      if(!session?.user)throw new Error('Sesi login tidak ditemukan. Silakan login kembali.');
+      bensinCloudReady=false;
+      db={receipts:[],issues:[],allocations:[],vehicles:[],stocktakes:[]};
+      // Gunakan halaman SOLAR pada origin yang sama agar sesi Supabase tetap digunakan bersama.
+      window.location.assign(new URL('/index.html',window.location.origin).href);
+    }catch(e){
+      console.error('Perpindahan ke SOLAR:',e);
+      bensinGate(e?.message||'Gagal berpindah ke SOLAR. Silakan coba kembali.');
+      trigger.disabled=false;
+    }
+  }
+ document.getElementById('bensinSwitchSolarBtn').addEventListener('click',navigateSolar);
+ document.getElementById('bensinLogoutBtn').addEventListener('click',async()=>{menu.hidden=true;trigger.disabled=true;bensinGate('Membersihkan sesi akun…');document.getElementById('bensinAppGate').hidden=false;try{await bensinSaveQueue;const {error}=await bensinSupabase.auth.signOut({scope:'local'});if(error)console.warn(error)}catch(e){console.warn(e)}try{for(const st of [localStorage,sessionStorage])for(let i=st.length-1;i>=0;i--){const k=st.key(i);if(k&&(/^sb-.*-auth-token$/i.test(k)||/^supabase\.auth\.token$/i.test(k)))st.removeItem(k)}}catch(e){console.warn(e)}bensinCloudReady=false;db={receipts:[],issues:[],allocations:[],vehicles:[],stocktakes:[]};window.location.replace('index.html');});
+})();
+window.addEventListener('DOMContentLoaded',bootstrapBensin);
+</script>
+</body></html>
+
+<style>
+/* Dashboard: four cards with identical dimensions and aligned text/logo */
+.dashboard-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:15px;
+}
+.dashboard-stats .stat{
+  min-width:0;
+  min-height:154px;
+  height:154px;
+  padding:18px 17px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 54px;
+  grid-template-rows:34px 42px 1fr;
+  column-gap:9px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.dashboard-stats .stat::after{display:none!important}
+.dashboard-stats .stat-label{
+  grid-column:1;
+  grid-row:1;
+  align-self:center;
+  min-height:0;
+  line-height:1.25;
+  font-size:10px;
+  letter-spacing:.55px;
+  white-space:normal;
+  display:flex;
+  align-items:center;
+}
+.dashboard-stats .stat-value{
+  grid-column:1;
+  grid-row:2;
+  align-self:center;
+  margin:0;
+  line-height:1.1;
+  font-size:26px;
+  white-space:nowrap;
+}
+.dashboard-stats .stat-note{
+  grid-column:1 / -1;
+  grid-row:3;
+  align-self:start;
+  margin-top:7px;
+  line-height:1.35;
+  min-height:29px;
+  font-size:11px;
+}
+.dashboard-stats .stat-icon{
+  grid-column:2;
+  grid-row:1 / 3;
+  justify-self:end;
+  align-self:center;
+  float:none;
+  width:52px;
+  height:52px;
+  padding:0;
+  border:0!important;
+  border-radius:15px;
+  background:transparent!important;
+  box-shadow:none!important;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+}
+.dashboard-stats .stat-icon svg{
+  width:51px;
+  height:51px;
+  display:block;
+  stroke:none!important;
+  filter:drop-shadow(0 3px 4px rgba(28,48,78,.12));
+}
+@media(max-width:1100px){
+  .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dashboard-stats .stat{height:150px;min-height:150px;padding:14px 12px;grid-template-columns:minmax(0,1fr) 43px;grid-template-rows:36px 38px 1fr;column-gap:5px}
+  .dashboard-stats .stat-icon{width:42px;height:42px}
+  .dashboard-stats .stat-icon svg{width:42px;height:42px}
+  .dashboard-stats .stat-label{font-size:9px;letter-spacing:.35px}
+  .dashboard-stats .stat-value{font-size:22px}
+  .dashboard-stats .stat-note{font-size:10px}
+}
+</style>
+
+<script>document.addEventListener('DOMContentLoaded',updateCurrentMonthLabels);</script>
